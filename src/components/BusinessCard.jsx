@@ -13,11 +13,25 @@ const CATEGORY_COLORS = {
   'Food Processor': 'bg-yellow-100 text-yellow-800',
   'Meat Processor': 'bg-red-100 text-red-800',
   'Industrial': 'bg-gray-100 text-gray-700',
+  'Refrigeration Facility': 'bg-blue-100 text-blue-800',
+  'Refrigeration Customer': 'bg-blue-100 text-blue-800',
+  'Refrigeration Lead': 'bg-indigo-100 text-indigo-800',
+  'USDA Facility': 'bg-green-100 text-green-800',
+  'Beer/Beverage Distributor': 'bg-amber-100 text-amber-800',
+  'Fresh Produce / Floral': 'bg-pink-100 text-pink-800',
+  'Wholesale Supplier CA': 'bg-orange-100 text-orange-800',
+  'Certified Shell Shipper': 'bg-teal-100 text-teal-800',
   'Business': 'bg-gray-100 text-gray-700',
 };
 
 export default function BusinessCard({ business, searchCenter, isSelected, onClick }) {
   const categoryClass = CATEGORY_COLORS[business.category] || CATEGORY_COLORS['Business'];
+  const tags = business.tags || {};
+
+  const contactName = [tags.contactFirst, tags.contactLast].filter(Boolean).join(' ');
+  const address = business.address
+    ? business.address
+    : [tags.city, tags.state, tags.zip].filter(Boolean).join(', ');
 
   const distance =
     searchCenter
@@ -48,8 +62,22 @@ export default function BusinessCard({ business, searchCenter, isSelected, onCli
               <span className="text-xs text-gray-400 font-medium">{distance}</span>
             )}
           </div>
-          {business.address && (
-            <div className="text-xs text-gray-500 mt-1 truncate">{business.address}</div>
+          {address && (
+            <div className="text-xs text-gray-500 mt-1 truncate">{address}</div>
+          )}
+          {contactName && (
+            <div className="text-xs text-gray-400 mt-0.5 truncate">
+              {contactName}{tags.contactTitle ? ` · ${tags.contactTitle}` : ''}
+            </div>
+          )}
+          {tags.contactEmail && (
+            <a
+              href={`mailto:${tags.contactEmail}`}
+              onClick={(e) => e.stopPropagation()}
+              className="text-xs text-blue-500 mt-0.5 block truncate"
+            >
+              {tags.contactEmail}
+            </a>
           )}
         </div>
         {business.phone && (

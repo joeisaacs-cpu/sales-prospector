@@ -3,7 +3,7 @@ import SearchBar from './components/SearchBar';
 import ProspectMap from './components/ProspectMap';
 import BottomSheet from './components/BottomSheet';
 import { geocodeAddress } from './services/geocoder';
-import { fetchBusinessesNear } from './services/overpassService';
+import { fetchBusinessesNear } from './services/localLeadsService';
 
 export default function App() {
   const [searchCenter, setSearchCenter] = useState(null);
